@@ -2,6 +2,9 @@ import { corsHeaders, isSafeRedirectUrl } from "../utils/security.js";
 import { getEmailRecord, saveEmailRecord } from "../storage/kv.js";
 import { parseUserAgent } from "../services/device.js";
 import { sendTelegram, buildClickAlert } from "../services/telegram.js";
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 /**
  * Handles `/click?id=...&url=...`
